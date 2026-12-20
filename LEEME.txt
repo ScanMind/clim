@@ -1,0 +1,32 @@
+BIOCLIMA SALUD - PAQUETE PARA ALOJAR
+
+ARCHIVOS
+  index.html     La app.
+  manifest.json, icon.svg   Para instalarla en el celular.
+  alertas.json   Alertas de salud que muestra la app. Se revisa cada 30 minutos.
+  config.js      Conexión opcional para los reportes de la comunidad.
+  reportes.sql   Base de datos de los reportes (Supabase).
+
+1) PUBLICAR (GitHub Pages)
+  - Crea un repositorio público, sube TODOS estos archivos y activa Settings > Pages (rama main, carpeta root).
+  - El sitio debe tener HTTPS para que funcione la ubicación.
+
+2) ACTUALIZAR LAS ALERTAS DE SALUD
+  - Edita alertas.json (titulo, detalle, fecha, fuente, url) y vuelve a subirlo.
+  - Cambia "actualizado" a la fecha de hoy. Usa solo datos de fuentes oficiales o de prensa confiable.
+
+3) ACTIVAR LOS REPORTES DE LA COMUNIDAD (opcional)
+  - Crea un proyecto gratis en supabase.com.
+  - SQL Editor > pega el contenido de reportes.sql > Run.
+  - Project Settings > API: copia "Project URL" y la clave "anon public" dentro de config.js. Sube config.js.
+  - Sin este paso, los reportes quedan solo en el dispositivo de cada persona.
+
+PRIVACIDAD Y LÍMITES DE LOS REPORTES
+  - Solo se guarda la zona y el tipo de reporte. Sin nombre, sin teléfono, sin ubicación exacta.
+  - Solo se muestran zonas con 3 o más reportes iguales en 7 días.
+  - Cualquiera puede enviar reportes: pueden llegar reportes falsos o repetidos (la app limita 1 igual cada 6 horas por dispositivo,
+    pero eso no es un control real). Revisa la tabla de vez en cuando y borra lo que sea sospechoso.
+  - Es información de la comunidad: no confirma casos ni sustituye a las autoridades de salud.
+
+AVISO
+  La app es informativa y no sustituye el consejo médico.

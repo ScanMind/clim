@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BioClima Salud</title><meta name="theme-color" content="#0d1b3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><script src="config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:rgba(255,255,255,.1);--card:rgba(10,20,45,.45);--line:rgba(255,255,255,.18);--tx:#f8fafc;--mu:rgba(226,232,240,.78);--ok:#22c55e;--wa:#facc15;--bad:#ef4444;--ac:#2563eb;--pr:#60a5fa;--tp:#fb923c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#020617}
+*{box-sizing:inherit}
+body{margin:0;background:transparent;min-height:100vh;color:var(--tx);text-shadow:0 1px 2px rgba(0,0,0,.25);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:auto;padding:14px 14px 96px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:4px 0 12px}h2{font-size:17px;margin:14px 0 6px}
+.mu{color:var(--mu);font-size:13px}.card{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(10,20,45,.42);border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-radius:22px;padding:15px;margin:12px 0}.gauge{position:relative;width:112px;flex:none}.gauge div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:30px}.gauge span{font-size:11px;color:var(--mu)}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:640px;z-index:5;display:flex;background:rgba(10,20,45,.35);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-top:1px solid rgba(255,255,255,.25);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}.tabs button{flex:1;background:none;color:var(--mu);font-size:11px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px}.tabs button b{font-size:20px;font-weight:400}.tabs button.on{background:none;color:#fff}.tabs button.on b{filter:drop-shadow(0 0 6px var(--pr))}details{background:var(--card);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:16px;padding:12px;margin:8px 0}summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;font-size:14px;color:#cbd5e1}
+button{font:inherit;color:var(--tx);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:10px 12px;cursor:pointer}
+button.on,button.pri{background:rgba(37,99,235,.6);border-color:rgba(147,197,253,.6)}button.pri{width:100%;font-weight:600;padding:13px}
+.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;padding:8px 4px;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m b{font-size:19px;display:block}.m span{font-size:12px;color:var(--mu)}
+.sem{display:flex;gap:16px;align-items:center}
+.lights{background:#000;border-radius:40px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.lights i{width:38px;height:38px;border-radius:50%;background:#1f2937;display:block}
+.lvl{font-size:30px;font-weight:800;line-height:1.1}
+.badge{font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;color:#000}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}.bar div{height:100%}
+ul{margin:6px 0 0;padding-left:18px;color:#cbd5e1;font-size:14px}
+.warn{background:#422006;color:#fde68a;border-radius:12px;padding:10px;font-size:13px;margin:10px 0}
+.disc{font-size:12px;color:var(--mu);border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}td,th{padding:4px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:500}
+select,textarea,input[type=range]{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px}
+dialog{background:rgba(15,25,50,.6);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);color:var(--tx);border:1px solid rgba(255,255,255,.25);border-radius:22px;width:min(92vw,460px);padding:16px}
+dialog::backdrop{background:#0006}
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#1d6fd8,#5aa5ee 60%,#a9d4f8)}
+#sky.nub{background:linear-gradient(#3b5878,#6f8aa6 60%,#9fb3c6)}
+#sky.lluvia{background:linear-gradient(#1f2b3a,#38495c 60%,#56697c)}
+#sky.noche{background:linear-gradient(#050b1f,#0d1b3d 60%,#1b2c57)}
+#sky.noche.lluvia{background:linear-gradient(#0a101c,#161f2d 60%,#25303f)}
+.sun{position:absolute;top:-70px;right:-50px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#fff7cf 0,#ffd76e 28%,rgba(255,200,80,0) 68%)}
+#sky.nub .sun,#sky.lluvia .sun{opacity:.2}
+#sky.noche .sun{width:200px;height:200px;opacity:.9;background:radial-gradient(circle,#fff 0,#dbe6ff 20%,rgba(180,200,255,0) 62%)}
+#sky.noche.lluvia .sun{opacity:.25}
+.cl{position:absolute;width:340px;height:100px;border-radius:60px;background:rgba(255,255,255,.55);filter:blur(24px);opacity:.6}
+.c1{top:9%;left:4%}.c2{top:30%;left:48%;width:440px;height:120px}.c3{top:56%;left:10%;width:380px}
+#sky.nub .cl{background:rgba(225,232,240,.8);opacity:1}
+#sky.lluvia .cl{background:rgba(95,110,128,.85);opacity:1}
+#sky.noche .cl{background:rgba(150,170,210,.2)}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity 1s;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 20px,#fff,transparent),radial-gradient(1px 1px at 230px 120px,#fff,transparent),radial-gradient(1px 1px at 60px 150px,#fff,transparent);background-size:260px 180px}
+#sky.noche .stars{opacity:.9}#sky.noche.lluvia .stars{opacity:.2}
+.rain{position:absolute;inset:-10% 0 0;opacity:0;transition:opacity 1s;background:linear-gradient(105deg,transparent 48%,rgba(190,215,255,.5) 50%,transparent 52%) 0 0/36px 90px}
+#sky.lluvia .rain{opacity:1}
+#sky.parcial{background:linear-gradient(#2a6bc2,#7db1e2 60%,#c6deef)}#sky.parcial .sun{opacity:.7}#sky.parcial .cl{opacity:1;background:rgba(255,255,255,.7)}
+#sky.tarde{background:linear-gradient(#25356f,#9a4a80 45%,#ee9a5a 80%,#ffd29c)}#sky.tarde .sun{top:auto;bottom:-110px;right:auto;left:50%;margin-left:-160px;width:320px;height:320px;background:radial-gradient(circle,#fff2c9 0,#ffb15c 30%,rgba(255,140,60,0) 68%)}#sky.tarde .cl{background:rgba(255,190,150,.5)}
+#sky.bruma{background:linear-gradient(#8a6a45,#c3a273 55%,#e0cba3)}#sky.bruma .sun{opacity:.5;background:radial-gradient(circle,#fff0c4 0,#e8b866 30%,rgba(230,170,80,0) 68%)}#sky.bruma .cl{background:rgba(235,215,180,.6);opacity:1}
+
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+
+details.sec{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),rgba(10,20,45,.42);border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-radius:22px;padding:0;margin:12px 0}
+details.sec>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 15px;list-style:none;font-weight:600;cursor:pointer}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"\25BE";color:var(--mu);margin-left:6px}
+details.sec:not([open])>summary::after{content:"\25B8"}
+details.sec>summary span:first-child{flex:1}
+details.sec>.bd{padding:0 15px 15px}
+.chip{font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);margin-left:8px;vertical-align:middle;white-space:nowrap}
+#skyold{position:fixed;inset:0;z-index:-1;opacity:0;pointer-events:none}
+#sky.amanecer{background:linear-gradient(#2d3a7c,#b86a9a 50%,#ffb27a 85%,#ffe0b0)}#sky.amanecer .sun{top:auto;bottom:-110px;right:auto;left:50%;margin-left:-160px;width:320px;height:320px;background:radial-gradient(circle,#fff2c9 0,#ffc27a 30%,rgba(255,160,90,0) 68%)}
+#sky.tormenta{background:linear-gradient(#141a26,#2b2f45 55%,#454a63)}#sky.tormenta .sun{opacity:0}#sky.tormenta .cl{background:rgba(60,65,85,.9);opacity:1}#sky.tormenta .rain{opacity:1}
+#sky.calor{background:linear-gradient(#b4501c,#ee8a3a 55%,#ffd08a)}#sky.calor .sun{width:340px;height:340px}#sky.calor .cl{opacity:.2}
+#sky.liso{background:linear-gradient(#0b1220,#16233f)}#sky.liso .sun,#sky.liso .cl,#sky.liso .rain,#sky.liso .stars{display:none}
+</style></head><body><div id="sky"><div class="sun"></div><div class="stars"></div><div class="cl c1"></div><div class="cl c2"></div><div class="cl c3"></div><div class="rain"></div></div><div id="skyold"></div><div class="wrap" id="app"></div>
+<dialog id="dlg"></dialog>
+<script>
+const CATS=['neuro','musculo','respiratorio'];
+const N={neuro:'Migraña / cefalea',musculo:'Dolor articular',respiratorio:'Respiratorio'};
+const L={no:'No',leve:'Leve',normal:'Moderada',alta:'Alta'};
+const MULT={no:.3,leve:.7,normal:1,alta:1.4};
+const COL={Bajo:'#22c55e',Moderado:'#facc15',Alto:'#ef4444'};
+// Umbrales configurables (modo tropical = más sensible a cambios pequeños)
+const T={dropMod:-3,dropHigh:-5,dp12:-8,low:1009,lowH:6,swMod:5,swHigh:8,tDrop:-3,hHigh:80,hVH:90,hLow:25,mod:35,high:65};
+const TIPS={
+ neuro:['Hidrátate bien durante el día','Mantén horarios regulares de comida y sueño','Reduce pantallas y luces fuertes','Si notas molestias, descansa en un lugar oscuro y tranquilo'],
+ musculo:['Mantén las articulaciones abrigadas','Haz estiramientos suaves','Aplica calor local suave','Evita esfuerzos intensos si hay molestias'],
+ respiratorio:['Evita cambios bruscos de temperatura (aire acondicionado ↔ calle)','Ventila la casa y controla la humedad','Ten a mano tu plan indicado por tu médico','Evita humo, polvo y olores fuertes']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fecha=t=>new Date(t).toLocaleString('es-DO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const S={prof:store.get('bc_prof',null),log:store.get('bc_log',[]),wlog:store.get('bc_wlog',[]),dsub:'sint',diag:{},air:null,L:null,sec:store.get('bc_sec',{}),alerts:null,sky:'',view:'hoy',series:null,src:'',msg:'',scen:'caida',draft:null,arm:false,live:null};
+
+/* ---------- Datos: API en vivo (Open-Meteo) o simulación ---------- */
+async function live(){
+ const pos=await new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(ok,no,{timeout:8000}):no());
+ const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
+ S.pos=[pos.coords.latitude,pos.coords.longitude];const u=`https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&hourly=pressure_msl,temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,wind_speed_10m,precipitation_probability,uv_index&past_days=1&forecast_days=7&timezone=auto`;
+ const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw 0;const h=(await r.json()).hourly;
+ return h.time.map((t,i)=>({t:+new Date(t),p:h.pressure_msl[i],tt:h.temperature_2m[i],h:h.relative_humidity_2m[i],f:h.apparent_temperature[i],dp:h.dew_point_2m[i],w:h.wind_speed_10m[i],pp:h.precipitation_probability[i]||0,uv:h.uv_index[i]||0}));
+}
+function demo(k){
+ const out=[],b=new Date();b.setMinutes(0,0,0);const cl=(x)=>Math.max(0,Math.min(1,x));
+ for(let h=-24;h<168;h++){
+  const d=new Date(b.getTime()+h*36e5),c=Math.sin((d.getHours()-9)/24*2*Math.PI);
+  const dk=Math.exp(-Math.max(0,h)/30);let p=1013+Math.sin(h/12*Math.PI)*.8+Math.sin(h/40+1)*2.5,t=27+c*2+Math.sin(h/60)*1.5,hu=68-c*8+Math.sin(h/25)*5;
+  if(k==='caida')p-=Math.min(4,Math.max(0,h+4))*1.8*dk;
+  if(k==='frente'){p-=7*dk;t-=4*cl((h+6)/6)*dk;hu+=(88-hu)*dk}
+  if(k==='termico'){t-=9*cl((h+6)/6)*dk;hu+=(45-hu)*dk}if(k==='sahara'){t+=2;hu-=14}
+  hu=Math.min(99,Math.round(hu));const pp=Math.max(0,Math.min(100,Math.round(15+(hu-60)*2+(k==='frente'?35*dk:0))));out.push({t:+d,p:+p.toFixed(1),tt:+t.toFixed(1),h:hu,f:+(t+hu/40).toFixed(1),dp:+(t-(100-hu)/5).toFixed(1),w:Math.round(12+6*Math.sin(h/9)+(k==='frente'?12*dk:0)),pp,uv:Math.max(0,Math.round(11*Math.sin((d.getHours()-6)/12*Math.PI)*(1-pp/200)))});
+ }
+ return out;
+}
+async function load(force){
+ if(S.src==='demo'&&!force){S.series=demo(S.scen);S.air=demoAir(S.scen);return render()}
+ S.series=null;render();
+ try{S.series=await live();S.src='live';S.msg='';S.diag={wx:'ok',at:Date.now()};try{S.air=await liveAir(S.pos[0],S.pos[1]);S.diag.air='ok'}catch(e){S.air=null;S.diag.air='sin datos de calidad del aire ('+errTxt(e)+')'}if(S.prof&&S.prof.auto!==false)logNow(true)}
+ catch(e){S.diag={wx:errTxt(e)};S.air=demoAir(S.scen);S.series=demo(S.scen);S.src='demo';S.msg='No se pudieron obtener datos en vivo desde esta página (ubicación o red bloqueadas). Estás viendo una simulación con escenarios de prueba. Para datos reales, abre la app desde un sitio propio con conexión.'}
+ render();
+}
+const nowI=s=>{let i=0;s.forEach((x,k)=>{if(x.t<=Date.now())i=k});return i};
+
+/* ---------- Motor biometeorológico ---------- */
+function evaluate(s,i,P){
+ const th=P.tropical?{...T,dropMod:-2,dropHigh:-3.5,dp12:-5}:T,c=s[i],g={};
+ for(const h of[3,6,12]){const q=s[Math.max(0,i-h)];g['dp'+h]=+(c.p-q.p).toFixed(1);g['dt'+h]=+(c.tt-q.tt).toFixed(1)}
+ let lowH=0;for(let k=i;k>=0&&s[k].p<th.low;k--)lowH++;
+ const R={neuro:{s:0,r:[]},musculo:{s:0,r:[]},respiratorio:{s:0,r:[]}};
+ const add=(k,n,t)=>{R[k].s+=n;R[k].r.push(t)};
+ if(g.dp3<=th.dropHigh)add('neuro',70,`Presión cayó ${Math.abs(g.dp3)} hPa en 3 h`);
+ else if(g.dp3<=th.dropMod)add('neuro',45,`Presión bajó ${Math.abs(g.dp3)} hPa en 3 h`);
+ if(g.dp12<=th.dp12)add('neuro',20,`Descenso de ${Math.abs(g.dp12)} hPa en 12 h`);
+ if(c.h>=th.hVH)add('neuro',10,'Humedad muy alta');
+ if(lowH>=th.lowH)add('musculo',35,`Presión baja sostenida (${lowH} h)`);
+ if(c.h>=th.hHigh)add('musculo',30,`Humedad alta (${c.h}%)`);
+ if(g.dt6<=th.tDrop)add('musculo',30,`Temperatura bajó ${Math.abs(g.dt6)} °C en 6 h`);
+ const sw=Math.abs(g.dt6);
+ if(sw>=th.swHigh)add('respiratorio',55,`Cambio térmico brusco (${sw} °C en 6 h)`);
+ else if(sw>=th.swMod)add('respiratorio',35,`Cambio térmico notable (${sw} °C en 6 h)`);
+ if(c.h>=th.hVH)add('respiratorio',30,'Humedad extrema (moho y ácaros)');
+ else if(c.h<=th.hLow)add('respiratorio',30,'Aire muy seco');
+ if(c.h>=th.hHigh&&c.tt>=28)add('respiratorio',10,'Calor húmedo');
+ const risks=CATS.map(k=>{const sc=Math.min(100,Math.round(R[k].s*MULT[P.lv[k]]));
+  return{k,sc,lv:sc>=th.high?'Alto':sc>=th.mod?'Moderado':'Bajo',r:R[k].r}});
+ const o=risks.reduce((m,x)=>x.sc>m.sc?x:m,risks[0]);
+ return{g,risks,o,c};
+}
+const arrow=d=>d>.8?'↑':d<-.8?'↓':'→';
+
+/* ---------- Gráfica doble eje (SVG) ---------- */
+let CH=null;
+function chart(s,i){
+ const a=Math.max(0,i-6),D=s.slice(a,i+25),W=640,H=250,l=46,r=46,tp=12,bt=26;
+ const rg=k=>{const v=D.map(x=>x[k]);return[Math.min(...v)-1,Math.max(...v)+1]};
+ const[p0,p1]=rg('p'),[t0,t1]=rg('tt');
+ const X=j=>l+j*(W-l-r)/(D.length-1),Y=(v,m,M)=>tp+(1-(v-m)/(M-m))*(H-tp-bt);
+ const pl=(k,m,M,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${D.map((x,j)=>X(j).toFixed(1)+','+Y(x[k],m,M).toFixed(1)).join(' ')}"/>`;
+ let g='';for(let q=0;q<=3;q++){const y=tp+q*(H-tp-bt)/3;
+  g+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.18)"/><text x="${l-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#60a5fa">${(p1-q*(p1-p0)/3).toFixed(0)}</text><text x="${W-r+6}" y="${y+4}" font-size="11" fill="#fb923c">${(t1-q*(t1-t0)/3).toFixed(0)}°</text>`}
+ D.forEach((x,j)=>{if(j%6===0)g+=`<text x="${X(j)}" y="${H-8}" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.8)">${new Date(x.t).getHours()}h</text>`});
+ CH={D,W,l,r};const nx=X(i-a);
+ return`<svg viewBox="0 0 ${W} ${H}" onpointermove="hov(event)" onpointerdown="hov(event)">${g}
+ <line x1="${nx}" x2="${nx}" y1="${tp}" y2="${H-bt}" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+ ${pl('p',p0,p1,'#60a5fa')}${pl('tt',t0,t1,'#fb923c')}
+ <line id="cur" x1="0" x2="0" y1="${tp}" y2="${H-bt}" stroke="#fff" opacity="0"/></svg>
+ <div id="ro" class="mu" style="min-height:20px"><span style="color:#60a5fa">━ Presión (hPa)</span> &nbsp; <span style="color:#fb923c">━ Temperatura (°C)</span> &nbsp; línea punteada = ahora</div>`;
+}
+function hov(e){
+ if(!CH)return;const sv=e.currentTarget,b=sv.getBoundingClientRect(),{D,W,l,r}=CH;
+ const x=(e.clientX-b.left)/b.width*W,j=Math.max(0,Math.min(D.length-1,Math.round((x-l)/((W-l-r)/(D.length-1)))));
+ const px=l+j*(W-l-r)/(D.length-1),c=$('#cur');c.setAttribute('x1',px);c.setAttribute('x2',px);c.setAttribute('opacity',.7);
+ const d=D[j];$('#ro').innerHTML=`<b>${new Date(d.t).getHours()}:00</b> · <span style="color:#60a5fa">${d.p} hPa</span> · <span style="color:#fb923c">${d.tt} °C</span> · ${d.h}% HR`;
+}
+
+/* ---------- Pantallas ---------- */
+const DISC='⚠️ BioClima Salud es una herramienta preventiva e informativa. No sustituye el diagnóstico, tratamiento ni consejo de un profesional de la salud. Ante síntomas intensos, persistentes o inusuales, consulta a tu médico o busca atención de emergencia.';
+function profForm(first){
+ const d=S.draft;
+ return`<h1>${first?'Bienvenido a BioClima Salud':'Tu perfil de salud'}</h1>
+ <p class="mu">Indica qué tan sensible eres a cada tipo de afección. Así personalizamos tu semáforo.</p>
+ ${CATS.map(k=>`<div class="card"><b>${N[k]}</b><div class="seg">${['no','leve','normal','alta'].map(l=>`<button class="${d.lv[k]===l?'on':''}" onclick="setLv('${k}','${l}')">${L[l]}</button>`).join('')}</div></div>`).join('')}
+ <div class="card"><label><input type="checkbox" ${d.farm?'checked':''} onchange="S.draft.farm=this.checked"> Modo farmacia (sugerencias de prevención para el mostrador)</label></div>
+ <div class="card"><b>Fondo de pantalla</b><div class="seg">${[['auto','Automático'],['noche','Siempre noche'],['liso','Oscuro liso']].map(x=>`<button class="${(d.bg||'auto')===x[0]?'on':''}" onclick="S.draft.bg='${x[0]}';render()">${x[1]}</button>`).join('')}</div><p class="mu" style="margin:8px 0 0">Se aplica al guardar.</p></div>
+ <div class="card"><label><input type="checkbox" ${d.tropical?'checked':''} onchange="S.draft.tropical=this.checked"> Zona tropical (alertas más sensibles a cambios pequeños de presión)</label></div>
+ <div class="card"><label><input type="checkbox" ${d.auto!==false?'checked':''} onchange="S.draft.auto=this.checked"> Registrar el clima automáticamente cada hora (con datos en vivo)</label></div>
+ ${first?`<div class="card"><label><input type="checkbox" id="ack"> Entiendo que esta app es informativa y no sustituye a un médico.</label></div>`:''}
+ <button class="pri" onclick="saveProf(${first})">${first?'Comenzar':'Guardar'}</button>
+ <p class="disc">${DISC}</p>`;
+}
+function setLv(k,l){S.draft.lv[k]=l;render()}
+function saveProf(first){
+ if(first&&!$('#ack').checked){alert('Marca la casilla de aviso médico para continuar.');return}
+ S.prof=S.draft;store.set('bc_prof',S.prof);S.view='hoy';first?load():render();
+}
+/* ===== Comunidad, hábitos, horas y farmacia ===== */
+const SB=(typeof BC_CONFIG!=='undefined'&&BC_CONFIG)||{};
+const SBON=!!(SB.supabaseUrl&&SB.supabaseKey);
+const ZONAS=['Distrito Nacional','Santo Domingo Este','Santo Domingo Oeste','Santo Domingo Norte','Boca Chica','Los Alcarrizos','Pedro Brand','Santiago','La Altagracia','La Romana','San Pedro de Macorís','San Cristóbal','Puerto Plata','La Vega','Duarte','Espaillat','San Juan','Azua','Barahona','Peravia','Monseñor Nouel','Valverde','Monte Plata','Hato Mayor','El Seibo','Samaná','Sánchez Ramírez','María Trinidad Sánchez','Hermanas Mirabal','Monte Cristi','Dajabón','Santiago Rodríguez','Elías Piña','Bahoruco','Independencia','Pedernales','San José de Ocoa'];
+const REPT={mosq:'🦟 Agua estancada o criaderos de mosquitos',inund:'🌊 Inundación o aguas contaminadas',fiebre:'🤒 Fiebre con dolor de articulaciones (tipo dengue)',resp:'🤧 Tos, gripe o dificultad para respirar',diar:'🚽 Diarrea o vómitos',polvo:'🌫️ Bruma o polvo que afecta la respiración'};
+S.rep=store.get('bc_rep',[]);S.zona=store.get('bc_zona','Santo Domingo Este');S.com=null;S.rsel='mosq';S.comMsg='';S.hab=store.get('bc_hab',{});
+async function sendRep(){
+ const z=S.zona,t=S.rsel,now=Date.now();
+ if(S.rep.find(x=>x.z===z&&x.t===t&&now-x.at<216e5)){S.comMsg='Ya enviaste este reporte hace poco. Gracias.';return render()}
+ S.rep.unshift({z,t,at:now});S.rep=S.rep.slice(0,200);store.set('bc_rep',S.rep);store.set('bc_zona',z);
+ if(SBON){try{const r=await fetch(SB.supabaseUrl+'/rest/v1/reportes',{method:'POST',headers:{apikey:SB.supabaseKey,Authorization:'Bearer '+SB.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({zona:z,tipo:t})});if(!r.ok)throw 0;S.comMsg='Reporte enviado. Gracias por ayudar a tu comunidad.';loadCom()}catch(e){S.comMsg='Se guardó en tu dispositivo, pero no se pudo enviar a la comunidad.'}}
+ else S.comMsg='Se guardó en tu dispositivo. Para compartir con la comunidad hay que conectar la base de datos (ver LEEME).';
+ render();
+}
+async function loadCom(){
+ if(!SBON)return;
+ try{const r=await fetch(SB.supabaseUrl+'/rest/v1/reportes_resumen?select=zona,tipo,n',{headers:{apikey:SB.supabaseKey,Authorization:'Bearer '+SB.supabaseKey}});if(!r.ok)throw 0;S.com={rows:await r.json(),at:Date.now()}}
+ catch(e){S.com={rows:[],err:1,at:Date.now()}}
+ if(S.view==='diario'&&S.dsub==='com')render();
+}
+function comunidad(){
+ const own=S.rep.filter(x=>Date.now()-x.at<6048e5),rows=SBON&&S.com&&!S.com.err?S.com.rows:own.map(x=>({zona:x.z,tipo:x.t,n:1}));
+ const G={};rows.forEach(r=>{const g=G[r.zona]=G[r.zona]||{n:0,t:{}};g.n+=r.n;g.t[r.tipo]=(g.t[r.tipo]||0)+r.n});
+ const L=Object.entries(G).sort((a,b)=>b[1].n-a[1].n).slice(0,10),mx=L.length?L[0][1].n:1;
+ return`<h1>Comunidad</h1><p class="mu">Reportes anónimos de la última semana. No se guarda tu nombre ni tu ubicación exacta: solo la zona y el tipo de reporte. Solo se muestran las zonas con 3 o más reportes del mismo tipo. No es un servicio de emergencias ni confirma casos.</p>
+ <div class="card"><b>Enviar un reporte</b><p class="mu" style="margin:6px 0">Zona</p><select onchange="S.zona=this.value">${ZONAS.map(z=>`<option ${z===S.zona?'selected':''}>${z}</option>`).join('')}</select>
+ <p class="mu" style="margin:10px 0 4px">¿Qué quieres reportar?</p>${Object.entries(REPT).map(([k,t])=>`<button style="width:100%;text-align:left;margin-top:6px" class="${S.rsel===k?'on':''}" onclick="S.rsel='${k}';render()">${t}</button>`).join('')}
+ <button class="pri" style="margin-top:12px" onclick="sendRep()">Enviar reporte</button>${S.comMsg?`<p class="mu" style="margin:8px 0 0">${esc(S.comMsg)}</p>`:''}</div>
+ <div class="card"><b>Zonas con más reportes</b><p class="mu" style="margin:4px 0 0">${SBON?(S.com&&!S.com.err?'Datos de la comunidad (se actualizan al abrir esta pantalla).':'No se pudieron cargar los datos de la comunidad.'):'Modo local: solo ves tus propios reportes. Conecta la base de datos para ver a la comunidad.'}</p>
+ ${L.length?L.map(([z,g])=>`<div style="margin-top:10px"><div class="row" style="margin:0"><span>${esc(z)}</span><b>${g.n}</b></div><div class="bar"><div style="width:${Math.round(g.n/mx*100)}%;background:${g.n>=10?COL.Alto:g.n>=5?COL.Moderado:COL.Bajo}"></div></div><div class="mu">${Object.entries(g.t).map(([k,n])=>`${(REPT[k]||k).split(' ')[0]} ${n}`).join(' · ')}</div></div>`).join(''):'<p class="mu">Aún no hay reportes para mostrar.</p>'}</div>
+ <p class="disc">${DISC}</p>`;
+}
+const HAB={sue:['Sueño',[['m','Menos de 5 h'],['r','5–6 h'],['b','7–8 h'],['x','Más de 8 h']]],agu:['Agua',[['p','0–2 vasos'],['m','3–5'],['b','6–8'],['x','9 o más']]],est:['Estrés',[['b','Bajo'],['m','Medio'],['a','Alto']]],com:['Comidas',[['s','Salté alguna'],['n','Con horario']]]};
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function setHab(k,v){const d=dkey();S.hab[d]=S.hab[d]||{};if(S.hab[d][k]===v)delete S.hab[d][k];else S.hab[d][k]=v;store.set('bc_hab',S.hab);render()}
+function habForm(){
+ const h=S.hab[dkey()]||{};
+ return Object.entries(HAB).map(([k,[t,o]])=>`<div style="margin-top:8px"><span class="mu">${t}</span><div class="seg" style="margin-top:4px">${o.map(x=>`<button class="${h[k]===x[0]?'on':''}" style="font-size:12px" onclick="setHab('${k}','${x[0]}')">${x[1]}</button>`).join('')}</div></div>`).join('')+'<p class="mu" style="margin:8px 0 0">Se guarda en tu dispositivo. Toca de nuevo para quitar una respuesta.</p>';
+}
+function habitos(){
+ const days=Object.keys(S.hab).filter(k=>Object.keys(S.hab[k]).length).sort().reverse().slice(0,14),real=S.log.filter(e=>!e.sim&&e.hab&&Object.keys(e.hab).length);
+ const cnt=(k,v,txt)=>{const a=real.filter(e=>e.hab[k]);return a.length?`<li>${txt}: ${Math.round(a.filter(e=>v.includes(e.hab[k])).length/a.length*100)}% (${a.length} con dato)</li>`:''};
+ const w=real.filter(e=>e.dp3<=-3||e.h>=80).length;
+ const ins=real.length<3?'Registra hábitos y al menos 3 síntomas reales para comparar cuánto pesan el clima y tus hábitos.':`<b>De ${real.length} síntomas con hábitos registrados:</b><ul>${cnt('sue',['m','r'],'Habías dormido menos de 7 h')}${cnt('agu',['p','m'],'Habías tomado poca agua (menos de 6 vasos)')}${cnt('est',['a'],'Tenías estrés alto')}${cnt('com',['s'],'Habías saltado una comida')}<li>Coincidieron con caída de presión o humedad alta: ${Math.round(w/real.length*100)}%</li></ul>Esto muestra coincidencias, no causas.`;
+ const lb=(k,v)=>{const o=HAB[k][1].find(x=>x[0]===v);return o?o[1]:''};
+ return`<h1>Hábitos</h1><div class="card"><b>Hábitos de hoy</b>${habForm()}</div><div class="card"><b>Clima y hábitos</b><div class="mu" style="margin-top:6px">${ins}</div></div>
+ ${days.length?`<div class="card"><b>Últimos días</b>${days.map(d=>`<div style="margin-top:8px;font-size:14px"><span class="mu">${d}</span><br>${Object.entries(S.hab[d]).map(([k,v])=>`${HAB[k][0]}: ${lb(k,v)}`).join(' · ')}</div>`).join('')}</div>`:''}<p class="disc">${DISC}</p>`;
+}
+function horas(E){
+ const s=S.series,i=nowI(s),P=S.prof,H=[];
+ for(let j=i;j<Math.min(s.length,i+24);j++){const e=evaluate(s,j,P);H.push({t:s[j].t,sc:e.o.sc,lv:e.o.lv,k:e.o.k})}
+ const hr=t=>new Date(t).toLocaleTimeString('es-DO',{hour:'numeric',hour12:true}),rg=(a,b)=>a===b?hr(H[a].t):hr(H[a].t)+' a '+hr(H[b].t);
+ const runs=f=>{const R=[];let st=null;H.forEach((x,n)=>{const ok=f(x);if(ok&&st===null)st=n;if((!ok||n===H.length-1)&&st!==null){R.push([st,ok?n:n-1]);st=null}});return R};
+ const mxs=r=>Math.max(...H.slice(r[0],r[1]+1).map(x=>x.sc)),bad=runs(x=>x.lv!=='Bajo').sort((a,b)=>mxs(b)-mxs(a)),good=runs(x=>x.lv==='Bajo').sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+ let peor='No se esperan horas con riesgo moderado o alto en las próximas 24 h.';
+ if(bad.length){const r=bad[0],pk=H.slice(r[0],r[1]+1).reduce((m,x)=>x.sc>m.sc?x:m);peor=`<b>Peor momento:</b> ${rg(r[0],r[1])} (riesgo ${pk.lv.toLowerCase()}${pk.lv==='Bajo'?'':', '+N[pk.k].toLowerCase()}).`}
+ const mejor=good.length&&good[0][1]-good[0][0]>=1?`<b>Mejor momento para salir:</b> ${rg(good[0][0],good[0][1])}`:'No hay un tramo largo con riesgo bajo en las próximas 24 h.';
+ const cells=H.map(x=>`<div title="${hr(x.t)}: ${x.lv} (${x.sc})" style="flex:1;height:36px;border-radius:6px;background:${COL[x.lv]};opacity:${(.5+x.sc/200).toFixed(2)}"></div>`).join('');
+ const labs=H.map((x,n)=>`<div style="flex:1;text-align:center;font-size:10px;color:var(--mu);white-space:nowrap">${n%3===0?new Date(x.t).getHours()+'h':''}</div>`).join('');
+ const top=H.reduce((m,x)=>x.sc>m.sc?x:m);
+ return{html:`<div style="display:flex;gap:2px">${cells}</div><div style="display:flex;gap:2px;margin-top:2px">${labs}</div><p style="margin:10px 0 0;font-size:14px">${peor}</p><p style="margin:4px 0 0;font-size:14px">${mejor}</p><p class="mu" style="margin:6px 0 0">Verde: riesgo bajo · Amarillo: moderado · Rojo: alto. Toca una barra para ver la hora.</p>`,badge:`<span class="badge" style="background:${COL[top.lv]}">${top.lv}</span>`};
+}
+function seasLv(E){
+ const mo=new Date().getMonth(),{c,g}=E,A=S.air||{};
+ return SEAS.map(x=>({n:x.n,l:Math.min(3,x.m[mo]+(x.b(c,A,g)?1:0))}));
+}
+const FARM={
+ 'Dengue':{p:'Repelente de insectos, mosquiteros o pabellones, sales de rehidratación oral y termómetro.',o:'Si el cliente refiere fiebre con dolor de articulaciones o detrás de los ojos: orientar a consulta médica y no recomendar aspirina ni ibuprofeno sin indicación médica (riesgo de sangrado en dengue).'},
+ 'Chikungunya y Zika':{p:'Repelente de insectos y mosquiteros.',o:'Fiebre con dolor fuerte de articulaciones o erupción: orientar a consulta médica.'},
+ 'Influenza y virus respiratorios':{p:'Mascarillas, termómetro, solución salina nasal, gel antibacterial y pañuelos.',o:'Recordar la vacuna de la influenza a personas de riesgo (referir a un centro de salud). Referir al médico si hay dificultad para respirar o fiebre persistente.'},
+ 'VSR y bronquiolitis en niños':{p:'Termómetro, solución salina nasal y mascarillas.',o:'Si un bebé respira rápido, con esfuerzo o no come bien: referir de inmediato a urgencias.'},
+ 'COVID-19':{p:'Mascarillas, gel antibacterial y termómetro.',o:'Orientar sobre vacunación y consulta médica si hay síntomas.'},
+ 'Leptospirosis':{p:'Jabón, gel antibacterial y material de curación (gasas y antiséptico).',o:'Fiebre o dolor muscular tras contacto con agua de inundación o charcos: referir a consulta médica.'},
+ 'Diarreas y gastroenteritis':{p:'Sales de rehidratación oral, jabón, gel antibacterial y tabletas o cloro para potabilizar el agua.',o:'Referir si hay sangre en las heces, fiebre alta, signos de deshidratación o si es un bebé o un adulto mayor.'},
+ 'Alergias y asma por polvo del Sahara':{p:'Mascarillas, solución salina nasal y gotas lubricantes para los ojos.',o:'No sustituir el tratamiento indicado a personas con asma. Si hay falta de aire: urgencias.'},
+ 'Golpe de calor y deshidratación':{p:'Sales de rehidratación oral y protector solar.',o:'Confusión, piel caliente y seca o desmayo: llamar a emergencias (911).'}
+};
+function farmacia(E){
+ const L=seasLv(E).filter(x=>x.l>=2&&FARM[x.n]).sort((a,b)=>b.l-a.l),uv=E.c.uv||0,CL=['','Baja','Media','Alta'];
+ const txt=`BioClima Salud · ${new Date().toLocaleDateString('es-DO',{day:'numeric',month:'long'})}\n`+(L.length?L.map(x=>`• ${x.n} (${CL[x.l]}): ${FARM[x.n].p}`).join('\n'):'Sin alertas de temporada destacadas.')+(uv>=6?'\n• UV alto: protector solar y gorra.':'');
+ return`<p class="mu" style="margin:0 0 6px">Sugerencias de prevención para el mostrador según la temporada y el clima de hoy.</p>`+(L.length?L.map(x=>`<div style="margin-top:10px"><div class="row" style="margin:0"><b style="font-size:14px">${x.n}</b><span class="badge" style="background:${x.l===3?COL.Alto:COL.Moderado}">${CL[x.l]}</span></div><div style="font-size:14px"><b>Tener a la vista:</b> ${FARM[x.n].p}</div><div class="mu"><b>Orientar:</b> ${FARM[x.n].o}</div></div>`).join(''):'<p class="mu">Hoy no hay enfermedades de temporada en nivel medio o alto.</p>')+(uv>=6?`<div style="margin-top:10px;font-size:14px"><b>UV alto (${Math.round(uv)}):</b> protector solar FPS 30 o más, gorras y sombrillas.</div>`:'')+`<textarea id="fcopy" readonly rows="5" style="margin-top:10px;font-size:13px">${esc(txt)}</textarea><button style="width:100%;margin-top:6px" onclick="copyF()">Copiar para WhatsApp o pizarra</button><p class="mu" style="margin:8px 0 0">Orientación general de prevención. No sustituye la indicación de un médico: no recomiende medicamentos con receta ni diagnostique. Verifique las normas del Ministerio de Salud Pública.</p>`;
+}
+function copyF(){const t=$('#fcopy');try{t.select();document.execCommand('copy');alert('Texto copiado.')}catch(e){alert('Selecciona el texto y cópialo manualmente.')}}
+function sec(id,t,body,def,badge){
+ const o=S.sec[id]===undefined?def:S.sec[id];
+ return`<details class="sec" ${o?'open':''} ontoggle="tg('${id}',this.open)"><summary><span>${t}</span>${badge||''}</summary><div class="bd">${body}</div></details>`;
+}
+function tg(id,v){if(S.sec[id]===v)return;S.sec[id]=v;store.set('bc_sec',S.sec)}
+function allSec(v){['horas','cond','padec','temp','alert','aire','graf','grad','cat','hab','reco','farm'].forEach(k=>S.sec[k]=v);store.set('bc_sec',S.sec);render()}
+function hoy(){
+ if(!S.series)return'<p class="mu">Obteniendo condiciones…</p>';
+ const P=S.prof,i=nowI(S.series),E=evaluate(S.series,i,P),{g,c,o}=E;S.E=E;setSky(c);
+ const PD=padec(E),lv=s=>s>=T.high?'Alto':s>=T.mod?'Moderado':'Bajo',bd=(t,k)=>`<span class="badge" style="background:${COL[k]}">${t}</span>`;
+ const inner=h=>h.replace(/^<div class="card"[^>]*>(<b>[^<]*<\/b>)?/,'').replace(/<\/div>$/,'');
+ const mx=Math.max(...S.L.map(x=>x.s)),show=E.risks.filter(x=>x.lv!=='Bajo'),A=S.air;
+ const aq=A?(A.aqi<=50?['Buena','Bajo']:A.aqi<=100?['Moderada','Moderado']:['Mala','Alto']):null;
+ const cond=`<div class="grid3">
+  <div class="m"><span>Presión</span><b>${c.p.toFixed(0)} hPa</b><span>${arrow(g.dp3)} ${g.dp3>0?'+':''}${g.dp3} en 3 h</span></div>
+  <div class="m"><span>Temperatura</span><b>${c.tt.toFixed(1)} °C</b><span>Sensación ${c.f.toFixed(0)}° ${arrow(g.dt3)}</span></div>
+  <div class="m"><span>Humedad</span><b>${c.h}%</b><span>${c.h>=80?'Alta':c.h<=30?'Baja':'Normal'}</span></div></div>
+ <div class="grid3" style="grid-template-columns:repeat(2,1fr);margin-top:12px">
+  <div class="m"><span>Viento</span><b>${Math.round(c.w||0)} km/h</b><span>${c.w>=40?'Fuerte':c.w>=20?'Moderado':'Leve'}</span></div>
+  <div class="m"><span>Probabilidad de lluvia</span><b>${c.pp||0}%</b><span>${c.pp>=60?'Alta':c.pp>=30?'Media':'Baja'}</span></div>
+  <div class="m"><span>Índice UV</span><b>${Math.round(c.uv||0)}</b><span>${c.uv>=8?'Muy alto':c.uv>=6?'Alto':c.uv>=3?'Moderado':'Bajo'}</span></div>
+  <div class="m"><span>Punto de rocío</span><b>${(c.dp??c.tt).toFixed(0)} °C</b><span>${c.dp>=21?'Bochorno':c.dp>=16?'Húmedo':'Cómodo'}</span></div></div>`;
+ const grad=`<table><tr><th></th><th>3 h</th><th>6 h</th><th>12 h</th></tr><tr><td>Presión (hPa)</td><td>${g.dp3}</td><td>${g.dp6}</td><td>${g.dp12}</td></tr><tr><td>Temp. (°C)</td><td>${g.dt3}</td><td>${g.dt6}</td><td>${g.dt12}</td></tr></table>`;
+ const cat=E.risks.map(x=>`<div style="margin-top:8px"><div class="row"><span>${N[x.k]}</span><span class="badge" style="background:${COL[x.lv]}">${x.lv}</span></div><div class="bar"><div style="width:${x.sc}%;background:${COL[x.lv]}"></div></div></div>`).join('');
+ const reco=show.length?show.map(x=>`<div class="mu" style="margin-top:8px">${N[x.k]}</div><ul>${TIPS[x.k].map(t=>`<li>${t}</li>`).join('')}</ul>`).join(''):'<ul><li>Condiciones favorables. Mantén tus hábitos saludables y buena hidratación.</li></ul>';
+ return`${S.msg?`<div class="warn">${esc(S.msg)} <button style="margin-top:6px" onclick="S.src='';load(true)">Reintentar datos en vivo</button></div>`:''}
+ ${S.src==='demo'?`<div class="card"><span class="mu">Escenario de simulación</span><select onchange="S.scen=this.value;load()">${[['estable','Estable'],['caida','Caída rápida de presión'],['frente','Frente frío y húmedo'],['termico','Cambio térmico brusco'],['sahara','Polvo del Sahara']].map(x=>`<option value="${x[0]}" ${S.scen===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>`:''}
+ ${resumen(E)}
+ <div class="card sem" aria-live="polite"><div class="gauge"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${COL[o.lv]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(Math.max(4,o.sc)*3.267).toFixed(0)} 400" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 6px ${COL[o.lv]})"/></svg><div><b>${o.sc}</b><span>de 100</span></div></div>
+  <div><div class="mu">Riesgo actual</div><div class="lvl" style="color:${COL[o.lv]}">${o.lv}</div><div style="display:flex;gap:6px;margin:4px 0">${['Bajo','Moderado','Alto'].map(l=>`<i style="width:12px;height:12px;border-radius:50%;background:${o.lv===l?COL[l]:'rgba(255,255,255,.25)'}"></i>`).join('')}</div>
+  <div class="mu">${o.lv==='Bajo'?'Condiciones favorables':N[o.k]}</div>${o.r.length?`<ul>${o.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>
+ <div class="row" style="margin:4px 0"><span class="mu">Secciones</span><span><button style="padding:6px 10px;font-size:13px" onclick="allSec(true)">Expandir todo</button> <button style="padding:6px 10px;font-size:13px" onclick="allSec(false)">Contraer todo</button></span></div>
+ ${(h=>sec('horas','Riesgo por horas (24 h)',h.html,1,h.badge))(horas(E))}
+ ${sec('cond','Condiciones actuales',cond,1)}
+ ${sec('padec','Padecimientos según el clima',inner(PD),1,bd(mx+' · '+lv(mx),lv(mx)))}
+ ${sec('temp','Enfermedades de temporada',temporada(E),1)}
+ ${sec('alert','Alertas de salud',alertas(),0)}
+ ${sec('aire','Calidad del aire',airBody(),0,aq?bd(Math.round(A.aqi)+' · '+aq[0],aq[1]):'')}
+ ${sec('graf','Presión vs. temperatura (24 h)',chart(S.series,i),0)}
+ ${sec('grad','Gradientes (cambio acumulado)',grad,0)}
+ ${sec('cat','Riesgo por categoría',cat,0)}
+ ${sec('hab','Hábitos de hoy',habForm(),0)}
+ ${sec('reco','Recomendaciones preventivas',reco,1)}
+ ${S.prof.farm?sec('farm','Modo farmacia',farmacia(E),1):''}
+ <button class="pri" onclick="openSym()">Registrar síntoma hoy</button>
+ <p class="mu" style="margin-top:8px">Fuente: ${S.src==='live'?'datos en vivo (Open-Meteo)':'simulación'}</p>`;
+}
+function openSym(){
+ S.sym={cat:S.E.o.k,sev:5};drawSym();$('#dlg').showModal();
+}
+function drawSym(){
+ $('#dlg').innerHTML=`<b style="font-size:18px">Registrar síntoma</b><p class="mu">Se guardará junto con las condiciones climáticas de este momento.</p>
+ <div class="seg" style="flex-wrap:wrap">${CATS.map(k=>`<button class="${S.sym.cat===k?'on':''}" onclick="S.sym.cat='${k}';S.sym.notes=$('#nt').value;drawSym()">${N[k]}</button>`).join('')}</div>
+ <p>Intensidad: <b id="sv">${S.sym.sev}</b>/10</p><input type="range" min="1" max="10" value="${S.sym.sev}" oninput="S.sym.sev=+this.value;$('#sv').textContent=this.value">
+ <textarea id="nt" rows="3" placeholder="Notas (opcional)" style="margin-top:10px">${esc(S.sym.notes||'')}</textarea>
+ <div class="seg"><button onclick="$('#dlg').close()">Cancelar</button><button class="on" onclick="saveSym()">Guardar</button></div>`;
+}
+function saveSym(){
+ const{c,g,o}=S.E;
+ S.log.unshift({t:Date.now(),cat:S.sym.cat,sev:S.sym.sev,notes:$('#nt').value.slice(0,300),p:c.p,tt:c.tt,f:c.f,h:c.h,...g,risk:o.lv,sim:S.src!=='live',hab:{...(S.hab[dkey()]||{})}});
+ store.set('bc_log',S.log);$('#dlg').close();S.view='diario';render();
+}
+function insight(){
+ const r=S.log.filter(e=>!e.sim);
+ if(r.length<3)return'Registra al menos 3 síntomas con datos reales para ver patrones entre tu clima y tus molestias.';
+ const n=r.length,av=k=>(r.reduce((a,e)=>a+e[k],0)/n).toFixed(1);
+ return`En tus ${n} registros reales: presión promedio ${av('p')} hPa, humedad ${av('h')}%, ${r.filter(e=>e.dp3<=-3).length} con caída de presión de 3 hPa o más en 3 h y ${r.filter(e=>e.h>=80).length} con humedad de 80% o más.`;
+}
+function diario(){
+ const sb=(k,t)=>`<button class="${S.dsub===k?'on':''}" style="font-size:13px;padding:8px 2px" onclick="S.dsub='${k}';S.arm=false;render()">${t}</button>`;
+ return`<div class="seg" style="margin:0 0 10px">${sb('sint','Síntomas')}${sb('clima','Clima')}${sb('hab','Hábitos')}${sb('com','Comunidad')}</div>${S.dsub==='clima'?clima():S.dsub==='hab'?habitos():S.dsub==='com'?comunidad():sint()}`;
+}
+function wpush(e){S.wlog.unshift(e);S.wlog=S.wlog.slice(0,720);store.set('bc_wlog',S.wlog)}
+function logNow(auto){
+ if(!S.series)return;const i=nowI(S.series),c=S.series[i];
+ if(auto){if(S.src!=='live')return;const l=S.wlog.find(x=>x.src==='live');if(l&&Date.now()-l.t<3000000)return}
+ const g=evaluate(S.series,i,S.prof).g;
+ wpush({t:Date.now(),p:c.p,tt:c.tt,h:c.h,f:c.f,dp3:g.dp3,dt3:g.dt3,src:S.src==='live'?'live':'sim',auto:!!auto});
+ if(!auto){S.dsub='clima';render()}
+}
+function manualDlg(){
+ $('#dlg').innerHTML=`<b style="font-size:18px">Entrada manual de clima</b><p class="mu">Escribe lo que marquen tu barómetro, termómetro y higrómetro.</p>
+ <p class="mu">Presión (hPa)</p><input id="mp" type="number" step="0.1" placeholder="1013" style="width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px">
+ <p class="mu">Temperatura (°C)</p><input id="mt" type="number" step="0.1" placeholder="28" style="width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px">
+ <p class="mu">Humedad relativa (%)</p><input id="mh" type="number" placeholder="70" style="width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px">
+ <div class="seg" style="margin-top:14px"><button onclick="$('#dlg').close()">Cancelar</button><button class="on" onclick="saveManual()">Guardar</button></div>`;
+ $('#dlg').showModal();
+}
+function saveManual(){
+ const p=parseFloat($('#mp').value),t=parseFloat($('#mt').value),h=parseFloat($('#mh').value);
+ if(!(p>=850&&p<=1100&&t>=-20&&t<=60&&h>=0&&h<=100)){alert('Revisa los valores: presión 850–1100 hPa, temperatura -20 a 60 °C y humedad 0–100%.');return}
+ wpush({t:Date.now(),p,tt:t,h:Math.round(h),src:'manual'});$('#dlg').close();S.dsub='clima';render();
+}
+function clrW(){if(!S.arm){S.arm=true;render();return}S.wlog=[];store.set('bc_wlog',[]);S.arm=false;render()}
+function mini(r){
+ const D=r.slice(0,72).reverse(),W=640,H=170,l=40,rr=40,tp=10,bt=22,t0=D[0].t,t1=D[D.length-1].t;
+ const rg=k=>{const v=D.map(x=>x[k]);return[Math.min(...v)-1,Math.max(...v)+1]},[p0,p1]=rg('p'),[a0,a1]=rg('tt');
+ const X=x=>l+(x.t-t0)/Math.max(1,t1-t0)*(W-l-rr),Y=(v,m,M)=>tp+(1-(v-m)/(M-m))*(H-tp-bt);
+ const pl=(k,m,M,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${D.map(x=>X(x).toFixed(1)+','+Y(x[k],m,M).toFixed(1)).join(' ')}"/>`;
+ return`<svg viewBox="0 0 ${W} ${H}"><line x1="${l}" x2="${W-rr}" y1="${tp}" y2="${tp}" stroke="rgba(255,255,255,.18)"/><line x1="${l}" x2="${W-rr}" y1="${H-bt}" y2="${H-bt}" stroke="rgba(255,255,255,.18)"/>
+ <text x="${l-6}" y="${tp+4}" text-anchor="end" font-size="11" fill="#60a5fa">${p1.toFixed(0)}</text><text x="${l-6}" y="${H-bt+4}" text-anchor="end" font-size="11" fill="#60a5fa">${p0.toFixed(0)}</text>
+ <text x="${W-rr+6}" y="${tp+4}" font-size="11" fill="#fb923c">${a1.toFixed(0)}°</text><text x="${W-rr+6}" y="${H-bt+4}" font-size="11" fill="#fb923c">${a0.toFixed(0)}°</text>
+ <text x="${l}" y="${H-6}" font-size="11" fill="rgba(255,255,255,.8)">${fecha(t0)}</text><text x="${W-rr}" y="${H-6}" text-anchor="end" font-size="11" fill="rgba(255,255,255,.8)">${fecha(t1)}</text>
+ ${pl('p',p0,p1,'#60a5fa')}${pl('tt',a0,a1,'#fb923c')}</svg><div class="mu"><span style="color:#60a5fa">━ Presión</span> &nbsp; <span style="color:#fb923c">━ Temperatura</span></div>`;
+}
+function clima(){
+ const W=S.wlog,r=W.filter(x=>x.src!=='sim'),lab={live:'en vivo',manual:'manual',sim:'simulado'};
+ return`<h1>Registro de clima</h1><button class="pri" onclick="logNow(false)">Registrar clima ahora</button><button style="width:100%;margin-top:8px" onclick="manualDlg()">Entrada manual</button>
+ <div class="card"><b>Historial de presión y temperatura</b>${r.length>1?mini(r):'<p class="mu">Con 2 o más registros reales (en vivo o manuales) verás aquí la gráfica.</p>'}</div>
+ <div class="card mu">${S.prof.auto!==false?'Registro automático cada hora activado: funciona con datos en vivo mientras la app está abierta.':'Registro automático desactivado (actívalo en Perfil).'}</div>
+ ${W.slice(0,50).map(x=>`<div class="card"><div class="row"><b>${x.p.toFixed(0)} hPa · ${x.tt.toFixed(1)} °C · ${x.h}%</b><span class="mu">${lab[x.src]}${x.auto?' · auto':''}</span></div><div class="mu">${fecha(x.t)}${x.dp3!=null?' · Δ presión 3 h: '+(x.dp3>0?'+':'')+x.dp3:''}</div></div>`).join('')}
+ ${W.length?`<button onclick="clrW()">${S.arm?'Toca otra vez para confirmar el borrado':'Borrar registros de clima'}</button>`:''}
+ <p class="disc">${DISC}</p>`;
+}
+function sint(){
+ return`<h1>Diario de síntomas</h1><div class="card mu">${insight()}</div>
+ ${S.log.length?S.log.map(e=>`<div class="card"><div class="row"><b>${N[e.cat]}</b><span class="badge" style="background:${e.sev>=7?COL.Alto:e.sev>=4?COL.Moderado:COL.Bajo}">${e.sev}/10</span></div>
+  <div class="mu">${new Date(e.t).toLocaleString('es-DO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${e.sim?' · simulado':''}</div>
+  <div style="font-size:14px;margin-top:4px">${e.p.toFixed(0)} hPa (${e.dp3>0?'+':''}${e.dp3} en 3 h) · ${e.tt.toFixed(1)} °C · ${e.h}% HR · riesgo ${e.risk}</div>
+  ${e.notes?`<div class="mu" style="margin-top:4px">${esc(e.notes)}</div>`:''}</div>`).join(''):'<p class="mu">Aún no hay registros. Usa “Registrar síntoma hoy” en la pantalla Hoy.</p>'}
+ ${S.log.length?`<button onclick="clr()">${S.arm?'Toca otra vez para confirmar el borrado':'Borrar historial'}</button>`:''}
+ <p class="disc">${DISC}</p>`;
+}
+function semana(){
+ if(!S.series)return'<p class="mu">Obteniendo condiciones…</p>';
+ const P=S.prof,s=S.series,m={},td=new Date().toDateString();
+ s.forEach((x,j)=>{const k=new Date(x.t).toDateString();(m[k]=m[k]||[]).push(j)});
+ const ks=Object.keys(m),st=Math.max(0,ks.indexOf(td)),mn=a=>Math.min(...a),mx=a=>Math.max(...a);
+ const days=ks.slice(st,st+7).map(k=>{const ix=m[k],pt=ix.map(j=>s[j]);let b=null;
+  ix.forEach(j=>{const e=evaluate(s,j,P);if(!b||e.o.sc>b.o.sc)b=e});
+  return{d:new Date(s[ix[0]].t),o:b.o,risks:b.risks,tmin:mn(pt.map(x=>x.tt)),tmax:mx(pt.map(x=>x.tt)),hm:Math.round(pt.reduce((a,x)=>a+x.h,0)/pt.length),pmin:mn(pt.map(x=>x.p)),pmax:mx(pt.map(x=>x.p)),rain:mx(pt.map(x=>x.pp||0))}});
+ const dn=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],sel=days[S.day||0]||days[0],al=days.filter(x=>x.o.lv==='Alto').length,mo=days.filter(x=>x.o.lv==='Moderado').length;
+ return`<h1>Pronóstico semanal</h1><p class="mu">Riesgo más alto previsto en cada día según tu perfil. Toca un día para ver el detalle. Los pronósticos a varios días son menos precisos.${S.src==='demo'?' (Datos de simulación.)':''}</p>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">${days.map((x,n)=>`<button onclick="S.day=${n};render()" style="padding:8px 0;font-size:12px;border:2px solid ${(S.day||0)===n?'#fff':'transparent'}"><div>${n?dn[x.d.getDay()]:'Hoy'}</div><div style="width:18px;height:18px;border-radius:50%;margin:6px auto;background:${COL[x.o.lv]}"></div><div>${Math.round(x.tmax)}°</div></button>`).join('')}</div>
+ <div class="card"><div class="row"><b style="text-transform:capitalize">${sel.d.toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long'})}</b><span class="badge" style="background:${COL[sel.o.lv]}">${sel.o.lv}</span></div>
+  <div class="mu">${sel.o.lv==='Bajo'?'Condiciones favorables':'Mayor riesgo: '+N[sel.o.k]}</div>
+  ${sel.o.r.length?`<ul>${sel.o.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${sel.risks.map(x=>`<div style="margin-top:8px"><div class="row"><span>${N[x.k]}</span><span class="badge" style="background:${COL[x.lv]}">${x.lv}</span></div><div class="bar"><div style="width:${x.sc}%;background:${COL[x.lv]}"></div></div></div>`).join('')}
+  <table style="margin-top:10px"><tr><th>Temp.</th><th>Presión</th><th>Humedad</th><th>Lluvia</th></tr><tr><td>${Math.round(sel.tmin)}–${Math.round(sel.tmax)} °C</td><td>${sel.pmin.toFixed(0)}–${sel.pmax.toFixed(0)} hPa</td><td>${sel.hm}% prom.</td><td>hasta ${sel.rain}%</td></tr></table></div>
+ <div class="card"><b>Resumen de la semana</b><p class="mu">${al} día(s) de riesgo alto y ${mo} de riesgo moderado. ${al+mo?'Planifica actividades exigentes en los días verdes.':'Semana favorable.'}</p></div>
+ <p class="disc">${DISC}</p>`;
+}
+function errTxt(e){return e===0?'respuesta no válida del servidor':e&&e.code===1?'permiso de ubicación denegado':e&&e.code===2?'ubicación no disponible':e&&e.code===3?'tiempo agotado al obtener la ubicación':e&&e.name==='AbortError'?'tiempo agotado conectando con Open-Meteo':'sin conexión o bloqueado por el navegador'}
+async function liveAir(la,lo){
+ const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
+ const r=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${la}&longitude=${lo}&current=us_aqi,pm10,pm2_5,dust&timezone=auto`,{signal:ac.signal});
+ if(!r.ok)throw 0;const c=(await r.json()).current;if(!c)throw 0;
+ return{aqi:c.us_aqi||0,pm25:c.pm2_5||0,pm10:c.pm10||0,dust:c.dust||0,src:'live'};
+}
+function demoAir(k){const d=k==='sahara',f=k==='frente';return{aqi:d?165:f?30:55,pm25:d?58:f?6:14,pm10:d?190:f?15:35,dust:d?210:f?5:25,src:'sim'}}
+function airBody(){
+ const A=S.air;if(!A)return`<p class="mu">Calidad del aire no disponible (${esc(S.diag.air||'sin datos')}).</p>`;
+ const q=A.aqi<=50?'Buena':A.aqi<=100?'Moderada':A.aqi<=150?'Dañina para personas sensibles':A.aqi<=200?'Dañina':'Muy dañina';
+ const d=A.dust>=100?'Polvo en suspensión alto (posible polvo del Sahara)':A.dust>=50?'Polvo moderado':'Polvo bajo';
+ return`<div class="grid3"><div class="m"><span>PM2.5</span><b>${Math.round(A.pm25)}</b><span>µg/m³</span></div><div class="m"><span>PM10</span><b>${Math.round(A.pm10)}</b><span>µg/m³</span></div><div class="m"><span>Polvo</span><b>${Math.round(A.dust)}</b><span>µg/m³</span></div></div>
+ <p class="mu" style="margin:8px 0 0">Índice ${Math.round(A.aqi)}: ${q}. ${d}.${A.aqi>100?' Considera mascarilla y limita el tiempo al aire libre si tienes asma o alergias.':''}${A.src==='sim'?' (Datos de simulación.)':''}</p>`;
+}
+function resumen(E){
+ const{c,o,g}=E,A=S.air||{},f=c.f??c.tt,uv=c.uv||0,sw=Math.abs(g.dt6),top=(S.L||[]).slice().sort((a,b)=>b.s-a.s).filter(x=>x.s>=35).slice(0,2),T2=[];
+ if(f>=32||uv>=6)T2.push('bebe agua y evita el sol de 10 a. m. a 4 p. m.');
+ if(sw>=5||g.dt3<=-3)T2.push('evita los cambios bruscos de temperatura');
+ if(A.dust>=100||A.aqi>100)T2.push('usa mascarilla y limita el tiempo al aire libre');
+ if(g.dp3<=-3||c.p<1009)T2.push('descansa y mantén horarios regulares de comida y sueño');
+ if((c.pp||0)>=50)T2.push('lleva paraguas y elimina el agua estancada');
+ if(c.tt<=18)T2.push('abrígate, sobre todo las articulaciones');
+ const adv=T2.slice(0,3);
+ return`<div class="card" style="border-color:${COL[o.lv]}"><b>Resumen de hoy</b><p style="margin:6px 0 0">Riesgo <b style="color:${COL[o.lv]}">${o.lv.toLowerCase()}</b>.${top.length?' Lo más probable: '+top.map(x=>`${x.n.toLowerCase()} (${x.s})`).join(' y ')+'.':' No se esperan molestias destacadas.'}${adv.length?' Hoy te conviene: '+adv.join('; ')+'.':' Mantén tus hábitos saludables.'}</p></div>`;
+}
+function diag(){
+ const d=S.diag||{};
+ return`<div class="card"><b>Estado de conexión</b><div class="mu" style="margin-top:6px">Fuente del clima: <b>${S.src==='live'?'datos en vivo (Open-Meteo)':'simulación'}</b><br>Clima: ${d.wx==='ok'?'conexión correcta':esc(d.wx||'sin intentar')}<br>Calidad del aire: ${d.air==='ok'?'conexión correcta':esc(d.air||'sin datos')}<br>Última actualización: ${d.at?fecha(d.at):'—'}</div><button style="width:100%;margin-top:10px" onclick="S.src='';load(true)">Probar conexión en vivo</button></div>`;
+}
+const SKYL={'':'☀️ Soleado',parcial:'⛅ Parcialmente nublado',nub:'☁️ Nublado',lluvia:'🌧️ Lluvia',tormenta:'⛈️ Tormenta',tarde:'🌇 Atardecer',amanecer:'🌅 Amanecer',noche:'🌙 Noche','noche lluvia':'🌧️ Noche lluviosa',bruma:'🌫️ Bruma de polvo',calor:'🔥 Calor extremo',liso:'⬛ Fondo liso'};
+function setSky(c){
+ const hr=new Date().getHours(),pp=c.pp||0,A=S.air||{},f=c.f??c.tt,bgp=(S.prof&&S.prof.bg)||'auto',n=hr<5||hr>=19,r=pp>=50||c.h>=92,cl=r||pp>=30||c.h>=85,pc=pp>=15||c.h>=75;
+ let k=n?(r?'noche lluvia':'noche'):((pp>=80&&(c.w||0)>=30)||(pp>=85&&c.h>=90))?'tormenta':r?'lluvia':A.dust>=100?'bruma':f>=38?'calor':cl?'nub':hr<7?'amanecer':hr>=17?'tarde':pc?'parcial':'';
+ if(bgp==='noche')k='noche';if(bgp==='liso')k='liso';
+ S.sky=SKYL[k];const el=$('#sky');
+ if(el.className!==k){try{const o=$('#skyold');o.style.transition='none';o.style.backgroundImage=getComputedStyle(el).backgroundImage;o.style.opacity=1;el.className=k;requestAnimationFrame(()=>{o.style.transition='opacity 1.2s';o.style.opacity=0})}catch(e){el.className=k}}
+}
+const SEAS=[
+ {n:'Dengue',e:'🦟',m:[1,1,1,1,2,2,2,3,3,3,3,2],t:'Elimina el agua estancada, usa repelente y mosquitero. Consulta si hay fiebre alta con dolor de cabeza, detrás de los ojos y en las articulaciones.',b:(c)=>c.pp>=50&&c.h>=70&&c.tt>=26&&c.tt<=32},
+ {n:'Chikungunya y Zika',e:'🦟',m:[1,1,1,1,1,2,2,2,2,2,2,1],t:'Mismas medidas que el dengue: sin criaderos de mosquitos, repelente y ropa que cubra la piel.',b:(c)=>c.pp>=50&&c.h>=70},
+ {n:'Influenza y virus respiratorios',e:'🤧',m:[3,2,1,1,1,2,1,1,2,2,3,3],t:'Vacuna de la influenza si eres de riesgo, lávate las manos, ventila los espacios y quédate en casa si tienes síntomas.',b:(c,A,g)=>c.tt<=22||Math.abs(g.dt6)>=5},
+ {n:'VSR y bronquiolitis en niños',e:'👶',m:[3,2,1,1,1,1,1,1,1,2,3,3],t:'Evita el hacinamiento y el humo. Consulta pronto si un bebé respira rápido o con esfuerzo.',b:(c)=>c.tt<=22&&c.h>=75},
+ {n:'COVID-19',e:'😷',m:[1,1,1,1,1,1,1,1,1,1,1,1],t:'Circula todo el año. Mantén tu esquema de vacunación y usa mascarilla si tienes síntomas.',b:()=>false},
+ {n:'Leptospirosis',e:'🐀',m:[1,1,1,1,1,1,1,2,2,3,3,3],t:'Evita caminar o nadar en agua de inundación o charcos, protege las heridas y consulta si hay fiebre tras contacto con agua contaminada.',b:(c)=>c.pp>=70},
+ {n:'Diarreas y gastroenteritis',e:'💧',m:[1,1,1,2,2,3,3,3,3,2,2,1],t:'Hierve o trata el agua, lava las frutas, refrigera los alimentos e hidrátate si hay diarrea.',b:(c)=>(c.f??c.tt)>=33},
+ {n:'Alergias y asma por polvo del Sahara',e:'🌫️',m:[1,1,1,1,2,3,3,3,2,1,1,1],t:'Con bruma o polvo alto, limita el tiempo al aire libre, usa mascarilla y ten a mano tu medicación indicada.',b:(c,A)=>A.dust>=100},
+ {n:'Golpe de calor y deshidratación',e:'🔥',m:[1,1,1,2,2,3,3,3,3,2,1,1],t:'Bebe agua con frecuencia, evita el sol de 10 a. m. a 4 p. m. y vigila a niños y adultos mayores.',b:(c)=>(c.f??c.tt)>=35}
+];
+function temporada(E){
+ const d=new Date(),mo=d.getMonth(),nx=(mo+1)%12,{c,g}=E,A=S.air||{},LB=['','Baja','Media','Alta'],CL=['','#22c55e','#facc15','#ef4444'];
+ const R=SEAS.map(x=>{const base=x.m[mo],b=x.b(c,A,g)?1:0,dd=x.m[nx]-base;return{...x,l:Math.min(3,base+b),b,tr:dd>0?'↑ sube el próximo mes':dd<0?'↓ baja el próximo mes':'→ estable'}}).sort((a,b)=>b.l-a.l);
+ return`<p class="mu" style="margin:0 0 8px">Patrón habitual en República Dominicana para ${d.toLocaleDateString('es-DO',{month:'long'})}, ajustado con el clima de hoy. Se actualiza solo con la fecha. Es una guía general: la situación real cambia cada año (mira Alertas de salud).</p>`+R.map(x=>`<div style="margin-top:10px"><div class="row" style="margin:0"><span>${x.e} ${x.n}</span><span class="badge" style="background:${CL[x.l]}">${LB[x.l]}</span></div><div class="mu">${x.tr}${x.b?' · el clima de hoy lo favorece':''}</div>${x.l>=2?`<div style="font-size:13px;margin-top:2px">${x.t}</div>`:''}</div>`).join('');
+}
+const ALERTAS_BASE={actualizado:'2026-12-19',alertas:[
+ {titulo:'La OPS pide preparar los servicios de salud ante un posible aumento de dengue',detalle:'La OPS reiteró su llamado regional del 9 de diciembre y apoyó a República Dominicana en la reorganización de sus servicios de salud ante un eventual aumento de casos.',fecha:'2026-12-14',fuente:'OPS',url:'https://www.paho.org/es/noticias/15-12-2026-ops-apoya-republica-dominicana-preparacion-sus-servicios-salud-frente-al-dengue'},
+ {titulo:'Hospitales reportan más infecciones respiratorias y casos de dengue',detalle:'Según la prensa, se menciona amplia circulación de influenza B y vigilancia del dengue serotipo 2.',fecha:'2026-12-13',fuente:'Dominican Today',url:'https://dominicantoday.com/dominican-hospitals-report-rise-in-respiratory-infections-and-dengue-cases/'},
+ {titulo:'Dengue: 699 casos confirmados en 2026',detalle:'El Ministerio de Salud Pública reportó una incidencia de 7,32 por 100.000 habitantes, con aumentos localizados en La Altagracia y La Romana.',fecha:'2026-11-27',fuente:'Ministerio de Salud Pública (vía Infobae)',url:'https://www.infobae.com/republica-dominicana/2026/11/27/republica-dominicana-registro-casi-700-casos-de-dengue-en-lo-que-va-del-ano/'},
+ {titulo:'Leptospirosis en aumento durante 2026',detalle:'Dato de julio: 196 casos y 15 muertes en las primeras 24 semanas, 229 % más que en el mismo período de 2025. Suele subir tras lluvias e inundaciones.',fecha:'2026-07-02',fuente:'Ministerio de Salud Pública (vía Diario Libre)',url:'https://www.diariolibre.com/actualidad/salud/2026/07/02/la-leptospirosis-suma-196-casos-y-15-muertes-en-rd/3587605'}]};
+async function loadAlerts(){
+ try{const r=await fetch('alertas.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j||!Array.isArray(j.alertas))throw 0;S.alerts={...j,src:'archivo'}}
+ catch(e){S.alerts={...ALERTAS_BASE,src:'incluidas'}}
+ if(S.view==='hoy'&&S.series)render();
+}
+function alertas(){
+ const a=S.alerts||{...ALERTAS_BASE,src:'incluidas'};
+ return`<p class="mu" style="margin:0 0 6px">Resumen de boletines y noticias de salud. Actualizado: ${esc(a.actualizado||'—')} (${a.src==='archivo'?'desde alertas.json, se revisa cada 30 minutos':'alertas incluidas con la app'}). Verifica siempre en el Ministerio de Salud Pública.</p>`+a.alertas.map(x=>`<div style="margin-top:10px"><b style="font-size:14px">${esc(x.titulo)}</b><div class="mu">${esc(x.fecha||'')} · ${esc(x.fuente||'')}</div><p style="margin:4px 0 0">${esc(x.detalle||'')}</p>${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--pr);font-size:13px">Ver fuente</a>`:''}</div>`).join('');
+}
+function padec(E){
+ const{c,g}=E,A=S.air||{},P=S.prof,tr=P.tropical,f=c.f??c.tt,w=c.w||0,pp=c.pp||0,uv=c.uv||0,dp=c.dp??c.tt,h=c.h,t=c.tt,sw=Math.abs(g.dt6),lowP=c.p<(tr?1010:1009);
+ const R=(n,cat,rules,key)=>{let s=0;const why=[];rules.forEach(([ok,pts,tx])=>{if(ok&&pts>0){s+=pts;why.push(tx)}});
+  return{n,cat,why,s:Math.max(1,Math.min(100,Math.round(s*(key?MULT[P.lv[key]]:1))))}};
+ const L=[
+ R('Migraña','Neurológico',[[g.dp3<=-1,Math.min(55,-g.dp3*(tr?14:10)),`Presión bajó ${Math.abs(g.dp3)} hPa en 3 h`],[g.dp12<=-2,Math.min(20,-g.dp12*2.5),`Descenso de ${Math.abs(g.dp12)} hPa en 12 h`],[h>=85,8,'Humedad muy alta'],[t>=32,8,'Calor intenso'],[uv>=8,5,'Luz solar intensa']],'neuro'),
+ R('Cefalea por calor y deshidratación','Neurológico',[[f>=35,50,'Sensación térmica muy alta'],[f>=32&&f<35,30,'Sensación térmica alta'],[f>=30&&f<32,15,'Ambiente caluroso'],[uv>=8,10,'UV muy alto'],[dp>=24,10,'Aire muy bochornoso']],'neuro'),
+ R('Dolor articular (artritis, artrosis)','Musculoesquelético',[[lowP,c.p<1006?30:20,'Presión baja'],[h>=80,20,'Humedad alta'],[g.dt6<=-3,g.dt6<=-5?30:20,'Temperatura en descenso'],[g.dp3<=-3,10,'Caída de presión']],'musculo'),
+ R('Rigidez y contracturas por frío','Musculoesquelético',[[t<=16,45,'Temperatura baja'],[t>16&&t<=20,30,'Ambiente fresco'],[g.dt6<=-4,25,'Descenso térmico rápido'],[w>=25,10,'Viento']],'musculo'),
+ R('Asma / broncoespasmo','Respiratorio',[[sw>=8,45,`Cambio térmico brusco (${sw} °C en 6 h)`],[sw>=5&&sw<8,30,`Cambio térmico notable (${sw} °C en 6 h)`],[h>=90,20,'Humedad extrema'],[h<=25,20,'Aire muy seco'],[w>=30,10,'Viento y polvo'],[dp>=21,10,'Ambiente bochornoso'],[A.pm25>=35,25,'Partículas finas altas (PM2.5)'],[A.dust>=100,25,'Polvo del Sahara en el aire'],[A.aqi>=101,15,'Calidad del aire mala']],'respiratorio'),
+ R('Rinitis alérgica','Respiratorio',[[h>=80,20,'Humedad alta (moho, ácaros)'],[w>=20,15,'Viento (polen, polvo)'],[pp>=50,10,'Lluvia probable'],[h<=30,10,'Aire seco'],[sw>=5,15,'Cambio térmico'],[A.dust>=100,20,'Polvo en el aire'],[A.pm10>=100,15,'Partículas (PM10) altas']],'respiratorio'),
+ R('Resfriado y gripe','Respiratorio',[[sw>=5,25,'Cambio térmico'],[t<=20,20,'Temperatura baja'],[h>=85||h<=30,15,'Humedad extrema'],[g.dt3<=-3,10,'Descenso térmico rápido']],'respiratorio'),
+ R('Estrés térmico / golpe de calor','Cardiovascular',[[f>=41,90,'Sensación térmica extrema'],[f>=35&&f<41,65,'Sensación térmica muy alta'],[f>=32&&f<35,40,'Sensación térmica alta'],[f>=29&&f<32,20,'Ambiente caluroso'],[dp>=24,10,'Aire muy bochornoso']]),
+ R('Presión arterial inestable','Cardiovascular',[[t>=33,25,'Calor intenso'],[t<=15,25,'Frío intenso'],[sw>=6,20,'Cambio térmico brusco'],[dp>=24,10,'Bochorno']]),
+ R('Quemadura solar / daño por UV','Piel y ojos',[[uv>=3,uv>=11?95:uv>=8?75:uv>=6?55:30,`Índice UV ${Math.round(uv)}`]]),
+ R('Ojos y piel secos','Piel y ojos',[[h<=30,40,'Humedad baja'],[h>30&&h<=45,20,'Humedad algo baja'],[w>=25,20,'Viento'],[t>=33,10,'Calor'],[uv>=8,10,'UV muy alto']]),
+ R('Condiciones favorables a mosquitos (dengue)','Infecciosas',[[pp>=60,20,'Lluvia probable'],[h>=70,15,'Humedad alta'],[t>=26&&t<=32,15,'Temperatura favorable']])];
+ S.L=L;const grp={},lv=s=>s>=T.high?'Alto':s>=T.mod?'Moderado':'Bajo';
+ L.forEach(x=>(grp[x.cat]=grp[x.cat]||[]).push(x));
+ return`<div class="card"><b>Padecimientos según el clima actual</b><p class="mu">Índice orientativo de 1 a 100 por condición. No es una probabilidad médica: resume cuánto favorecen los parámetros de hoy cada molestia.</p>`+Object.entries(grp).map(([cat,a])=>{const m=Math.max(...a.map(x=>x.s));
+  return`<div style="margin-top:14px"><div class="row"><b>${cat}</b><span class="badge" style="background:${COL[lv(m)]}">${m} · ${lv(m)}</span></div>`+a.map(x=>`<div style="margin:8px 0 0 4px"><div class="row" style="margin:0"><span style="font-size:14px">${x.n}</span><b style="color:${COL[lv(x.s)]}">${x.s}</b></div><div class="bar"><div style="width:${x.s}%;background:${COL[lv(x.s)]}"></div></div>${x.s>=T.mod&&x.why.length?`<div class="mu">${x.why.map(esc).join(' · ')}</div>`:''}</div>`).join('')+'</div>'}).join('')+`<p class="mu" style="margin-top:12px">Migraña, dolor articular y las condiciones respiratorias se ajustan a la sensibilidad de tu perfil; las demás usan valores generales. Ante síntomas intensos, consulta a tu médico.</p></div>`;
+}
+function guia(){
+ return`<h1>Guía de uso</h1>
+ <details open><summary>Cómo usar la app</summary><p><b>1.</b> En Perfil, indica qué tan sensible eres a migraña, dolor articular y problemas respiratorios. <b>2.</b> En Hoy mira el semáforo: verde es riesgo bajo, amarillo moderado y rojo alto. <b>3.</b> Revisa las razones y las recomendaciones preventivas. <b>4.</b> En Semana planifica tus días según el pronóstico. <b>5.</b> Si tienes molestias, toca “Registrar síntoma hoy”. Con varios registros, el Diario te muestra patrones entre el clima y tus síntomas.</p></details>
+ <details><summary>Cómo leer los datos</summary><p><b>Gradientes:</b> son el cambio acumulado en 3, 6 y 12 horas. Una caída de presión de varios hPa en pocas horas pesa más que una presión baja estable. <b>Flechas:</b> ↑ sube, ↓ baja, → estable. <b>Riesgo por categoría:</b> combina reglas biometeorológicas con tu sensibilidad. <b>Zona tropical:</b> en el Caribe la presión varía poco, por eso los umbrales son más sensibles.</p></details>
+ <h2>Cómo afecta el clima a la salud</h2>
+ <details><summary>Presión barométrica</summary><p>Algunas personas notan migrañas o cefaleas cuando la presión baja rápido, y dolor en las articulaciones cuando es baja y sostenida. La evidencia científica es mixta y varía mucho entre personas. Los cambios también pueden causar presión en oídos y senos paranasales.</p></details>
+ <details><summary>Temperatura y sensación térmica</summary><p>El calor intenso favorece deshidratación, fatiga, golpe de calor y descompensación en personas con enfermedades del corazón, riñón o hipertensión. El frío aumenta la rigidez muscular y puede irritar las vías respiratorias. Los cambios bruscos, como pasar del aire acondicionado al calor de la calle, pueden desencadenar crisis de asma o rinitis.</p></details>
+ <details><summary>Humedad relativa y punto de rocío</summary><p>Humedad alta favorece moho y ácaros (alergias, asma), dificulta que el cuerpo se enfríe por el sudor y muchas personas la asocian con más dolor articular. Un punto de rocío de 21 °C o más se siente bochornoso. La humedad baja reseca nariz, garganta, ojos y piel, y favorece tos e irritación.</p></details>
+ <details><summary>Viento y polvo</summary><p>El viento fuerte levanta polvo y polen, y puede irritar ojos y vías respiratorias. En el Caribe, el polvo del Sahara puede empeorar el asma y las alergias: si hay bruma, limita el tiempo al aire libre y mantén tus medicinas indicadas a mano.</p></details>
+ <details><summary>Lluvia</summary><p>Tras las lluvias aumentan el moho y los criaderos de mosquitos (dengue). Elimina el agua estancada de cubos, gomas y macetas, y usa repelente.</p></details>
+ <details><summary>Radiación UV</summary><p>UV de 3 a 5 es moderado, de 6 a 7 es alto y de 8 o más es muy alto: riesgo de quemaduras, daño en los ojos y envejecimiento de la piel. Evita el sol entre 10 a. m. y 4 p. m. y usa protector solar, gorra y lentes.</p></details>
+ <details><summary>Quiénes son más sensibles</summary><p>Niños pequeños, adultos mayores, embarazadas y personas con asma, enfermedades cardiovasculares, diabetes, enfermedad renal o hipertensión. Si es tu caso, sigue siempre las indicaciones de tu médico.</p></details>
+ <details><summary>Límites de esta app</summary><p>La relación entre clima y síntomas es real para algunas personas, pero no para todas, y la ciencia aún la estudia. Las reglas de esta app son orientativas. Busca atención médica si tienes dolor de cabeza repentino e intenso, dificultad para respirar, dolor de pecho o síntomas que no mejoran.</p></details>
+ <p class="disc">${DISC}</p>`;
+}
+function clr(){if(!S.arm){S.arm=true;render();return}S.log=[];store.set('bc_log',[]);S.arm=false;render()}
+function nav(v){S.view=v;S.arm=false;if(v==='perfil')S.draft=JSON.parse(JSON.stringify(S.prof));render();scrollTo(0,0)}
+function render(){
+ const a=$('#app');
+ if(!S.prof){if(!S.draft)S.draft={lv:{neuro:'normal',musculo:'normal',respiratorio:'normal'},tropical:true};a.innerHTML=profForm(true);return}
+ if(S.series)setSky(S.series[nowI(S.series)]);const tab=(v,i,t)=>`<button class="${S.view===v?'on':''}" onclick="nav('${v}')"><b>${i}</b>${t}</button>`;
+ a.innerHTML=`<h1>🌦️ BioClima <span style="color:var(--pr)">Salud</span>${S.sky?`<span class="chip">${S.sky}</span>`:''}</h1><div class="tabs">${tab('hoy','🌤️','Hoy')}${tab('semana','📅','Semana')}${tab('diario','📝','Registros')}${tab('guia','📖','Guía')}${tab('perfil','👤','Perfil')}</div>
+ ${S.view==='hoy'?hoy()+`<p class="disc">${DISC}</p>`:S.view==='semana'?semana():S.view==='guia'?guia():S.view==='diario'?diario():profForm(false)+diag()}`;
+}
+render();if(S.prof)load();setInterval(()=>{if(S.prof&&S.prof.auto!==false)logNow(true)},600000);loadAlerts();loadCom();setInterval(loadAlerts,1800000);document.addEventListener&&document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.prof&&S.src==='live'&&Date.now()-(S.diag.at||0)>1800000)load(true)});
+</script></body></html>

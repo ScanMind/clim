@@ -1,0 +1,33 @@
+{
+  "actualizado": "2026-12-19",
+  "alertas": [
+    {
+      "titulo": "La OPS pide preparar los servicios de salud ante un posible aumento de dengue",
+      "detalle": "La OPS reiteró su llamado regional del 9 de diciembre y apoyó a República Dominicana en la reorganización de sus servicios de salud ante un eventual aumento de casos.",
+      "fecha": "2026-12-14",
+      "fuente": "OPS",
+      "url": "https://www.paho.org/es/noticias/15-12-2026-ops-apoya-republica-dominicana-preparacion-sus-servicios-salud-frente-al-dengue"
+    },
+    {
+      "titulo": "Hospitales reportan más infecciones respiratorias y casos de dengue",
+      "detalle": "Según la prensa, se menciona amplia circulación de influenza B y vigilancia del dengue serotipo 2.",
+      "fecha": "2026-12-13",
+      "fuente": "Dominican Today",
+      "url": "https://dominicantoday.com/dominican-hospitals-report-rise-in-respiratory-infections-and-dengue-cases/"
+    },
+    {
+      "titulo": "Dengue: 699 casos confirmados en 2026",
+      "detalle": "El Ministerio de Salud Pública reportó una incidencia de 7,32 por 100.000 habitantes, con aumentos localizados en La Altagracia y La Romana.",
+      "fecha": "2026-11-27",
+      "fuente": "Ministerio de Salud Pública (vía Infobae)",
+      "url": "https://www.infobae.com/republica-dominicana/2026/11/27/republica-dominicana-registro-casi-700-casos-de-dengue-en-lo-que-va-del-ano/"
+    },
+    {
+      "titulo": "Leptospirosis en aumento durante 2026",
+      "detalle": "Dato de julio: 196 casos y 15 muertes en las primeras 24 semanas, 229 % más que en el mismo período de 2025. Suele subir tras lluvias e inundaciones.",
+      "fecha": "2026-07-02",
+      "fuente": "Ministerio de Salud Pública (vía Diario Libre)",
+      "url": "https://www.diariolibre.com/actualidad/salud/2026/07/02/la-leptospirosis-suma-196-casos-y-15-muertes-en-rd/3587605"
+    }
+  ]
+}
